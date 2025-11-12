@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melhores Jogos 2010-2025 | Gamer Timeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Audiowide&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-bg: #0A0A1A;
+            --neon-purple: #6B00FF;
+            --neon-cyan: #00E6FF;
+            --neon-blue: #0099FF;
+            --white: #FFFFFF;
+            --card-bg: rgba(15, 15, 35, 0.8);
+            --card-border: rgba(107, 0, 255, 0.3);
+            --text-glow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+            --box-glow: 0 0 15px var(--neon-purple), 0 0 30px var(--neon-purple);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: var(--text-glow);
+            animation: pulse 3s infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            color: var(--neon-cyan);
+            font-family: 'Audiowide', cursive;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            border-radius: 30px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            color: var(--dark-bg);
+            box-shadow: var(--box-glow);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-cyan);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        /* Timeline Section - Nova Versão */
+        .timeline {
+            position: relative;
+            padding: 100px 0;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline-scroll {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-purple) var(--dark-bg);
+        }
+
+        .timeline-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+            border-radius: 10px;
+        }
+
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: var(--neon-purple);
+            border-radius: 10px;
+        }
+
+        .timeline-item {
+            flex: 0 0 auto;
+            width: 350px;
+            scroll-snap-align: start;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--card-border);
+            transition: all 0.5s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-content:hover {
+            box-shadow: var(--box-glow);
+            transform: translateY(-10px);
+        }
+
+        .timeline-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .timeline-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            color: var(--neon-cyan);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        .timeline-game {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .timeline-studio {
+            font-size: 1rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: #CCCCCC;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .timeline-rating {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: gold;
+            margin-right: 10px;
+        }
+
+        .timeline-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-details p {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        /* Highlights Section */
+        .highlights {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.9), rgba(15, 15, 40, 0.9));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            color: var(--white);
+            text-shadow: var(--text-glow);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .highlight-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--card-border);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--box-glow);
+        }
+
+        .highlight-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.5s ease;
+        }
+
+        .highlight-card:hover .highlight-img {
+            transform: scale(1.1);
+        }
+
+        .highlight-content {
+            padding: 20px;
+        }
+
+        .highlight-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--white);
+        }
+
+        .highlight-desc {
+            font-size: 0.9rem;
+            color: #CCCCCC;
+            margin-bottom: 20px;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            position: relative;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: var(--box-glow);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 26, 0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-size: 1.2rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        /* Facts Section */
+        .facts {
+            background: linear-gradient(135deg, rgba(15, 15, 40, 0.9), rgba(10, 10, 26, 0.9));
+        }
+
+        .facts-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 20px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-purple) var(--dark-bg);
+        }
+
+        .facts-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .facts-carousel::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+            border-radius: 10px;
+        }
+
+        .facts-carousel::-webkit-scrollbar-thumb {
+            background: var(--neon-purple);
+            border-radius: 10px;
+        }
+
+        .fact-card {
+            flex: 0 0 auto;
+            width: 300px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            scroll-snap-align: start;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .fact-card:hover {
+            box-shadow: var(--box-glow);
+        }
+
+        .fact-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--neon-cyan);
+        }
+
+        .fact-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .fact-desc {
+            font-size: 0.9rem;
+            color: #CCCCCC;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-bg);
+            padding: 50px 0 20px;
+            border-top: 1px solid var(--neon-purple);
+            position: relative;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--card-border);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-glow);
+            color: var(--white);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--box-glow);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--white);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            color: #CCCCCC;
+            line-height: 1.6;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--neon-purple);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 0 15px var(--neon-purple);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan);
+            }
+            100% {
+                text-shadow: 0 0 20px var(--neon-cyan), 0 0 30px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .btn {
+                padding: 12px 30px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .timeline-year {
+                font-size: 1.5rem;
+            }
+
+            .timeline-game {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div id="particles-js"></div>
+        <div class="hero-content">
+            <h1>Os Melhores Jogos de 2010 a 2025</h1>
+            <p>Uma jornada épica através da evolução dos games</p>
+            <a href="#timeline" class="btn">Explorar Linha do Tempo</a>
+        </div>
+    </section>
+
+    <!-- Timeline Section - Nova Versão -->
+    <section id="timeline" class="timeline">
+        <div class="container">
+            <h2 class="section-title">Linha do Tempo Gamer</h2>
+            <div class="timeline-scroll">
+                <!-- Timeline items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights Section -->
+    <section id="highlights" class="highlights">
+        <div class="container">
+            <h2 class="section-title">Destaques Épicos</h2>
+            <div class="highlights-grid">
+                <!-- Highlight cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeria de Imagens</h2>
+            <div class="gallery-grid">
+                <!-- Gallery items will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Facts Section -->
+    <section id="facts" class="facts">
+        <div class="container">
+            <h2 class="section-title">Curiosidades Gamer</h2>
+            <div class="facts-carousel">
+                <!-- Fact cards will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-icons">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">t</a>
+                    <a href="#" class="social-icon">in</a>
+                    <a href="#" class="social-icon">yt</a>
+                </div>
+                <p class="copyright">© 2025 – História dos Jogos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalGameTitle">Título do Jogo</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img id="modalGameImage" src="" alt="" class="modal-img">
+                <p id="modalGameDesc" class="modal-desc">Descrição do jogo...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top">↑</button>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Game Data
+        const gamesData = [
+            {
+                year: 2010,
+                title: "Red Dead Redemption",
+                studio: "Rockstar Games",
+                description: "Revolucionou os jogos de faroeste com seu mundo aberto imersivo e narrativa cinematográfica.",
+                impact: "Considerado um dos melhores jogos de todos os tempos, Red Dead Redemption estabeleceu novos padrões para narrativa em jogos de mundo aberto.",
+                rating: 95,
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de múltiplos prêmios de Jogo do Ano"
+            },
+            {
+                year: 2011,
+                title: "The Elder Scrolls V: Skyrim",
+                studio: "Bethesda Game Studios",
+                description: "Mundo aberto lendário com liberdade sem precedentes e uma rica mitologia.",
+                impact: "Skyrim se tornou um fenômeno cultural, com uma comunidade ativa de modders que mantém o jogo relevante até hoje.",
+                rating: 96,
+                image: "https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de mais de 200 prêmios de Jogo do Ano"
+            },
+            {
+                year: 2012,
+                title: "Mass Effect 3",
+                studio: "BioWare",
+                description: "Conclusão épica da trilogia com escolhas que afetam o destino da galáxia.",
+                impact: "Mass Effect 3 foi aclamado por sua narrativa emocionante, apesar da controvérsia sobre seu final.",
+                rating: 89,
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de múltiplos prêmios de Melhor RPG"
+            },
+            {
+                year: 2013,
+                title: "The Last of Us",
+                studio: "Naughty Dog",
+                description: "História emocional e cinematográfica que redefine narrativa em jogos.",
+                impact: "The Last of Us é frequentemente citado como um exemplo de como os jogos podem ser uma forma de arte, com sua narrativa profunda e personagens complexos.",
+                rating: 95,
+                image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Mais de 240 prêmios de Jogo do Ano"
+            },
+            {
+                year: 2014,
+                title: "Dark Souls II",
+                studio: "FromSoftware",
+                description: "Continuação do aclamado RPG de ação com desafio implacável e mundo interconectado.",
+                impact: "Dark Souls II solidificou a reputação da FromSoftware como mestre em jogos desafiadores e atmosféricos.",
+                rating: 91,
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de Melhor RPG no Golden Joystick Awards"
+            },
+            {
+                year: 2015,
+                title: "The Witcher 3: Wild Hunt",
+                studio: "CD Projekt Red",
+                description: "RPG definitivo com mundo vasto, narrativa profunda e personagens memoráveis.",
+                impact: "The Witcher 3 estabeleceu novos padrões para RPGs de mundo aberto, com sua atenção aos detalhes, missões secundárias ricas e narrativa madura.",
+                rating: 93,
+                image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de mais de 250 prêmios de Jogo do Ano"
+            },
+            {
+                year: 2016,
+                title: "Overwatch",
+                studio: "Blizzard Entertainment",
+                description: "FPS tático com heróis únicos e jogabilidade frenética.",
+                impact: "Overwatch popularizou os hero shooters e criou uma comunidade competitiva vibrante.",
+                rating: 90,
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Jogo do Ano no The Game Awards 2016"
+            },
+            {
+                year: 2017,
+                title: "The Legend of Zelda: Breath of the Wild",
+                studio: "Nintendo",
+                description: "Reinvenção da série Zelda com mundo aberto expansivo e liberdade total.",
+                impact: "Breath of the Wild redefiniu os jogos de mundo aberto com sua abordagem não linear e sistemas interconectados.",
+                rating: 97,
+                image: "https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Jogo do Ano no The Game Awards 2017"
+            },
+            {
+                year: 2018,
+                title: "God of War",
+                studio: "Santa Monica Studio",
+                description: "Renascimento do mito nórdico com combate visceral e narrativa emocional.",
+                impact: "God of War reinventou a franquia com uma abordagem mais madura e emocional, mantendo a ação intensa que a série é conhecida.",
+                rating: 94,
+                image: "https://images.unsplash.com/photo-1598550476439-6847785e798e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Jogo do Ano no The Game Awards 2018"
+            },
+            {
+                year: 2019,
+                title: "Sekiro: Shadows Die Twice",
+                studio: "FromSoftware",
+                description: "Ação desafiadora com combate baseado em precisão e deflexão.",
+                impact: "Sekiro trouxe um novo estilo de combate para os jogos da FromSoftware, focando em ritmo e timing preciso.",
+                rating: 90,
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Jogo do Ano no The Game Awards 2019"
+            },
+            {
+                year: 2020,
+                title: "Ghost of Tsushima",
+                studio: "Sucker Punch Productions",
+                description: "Arte e combate épico em um mundo inspirado no Japão feudal.",
+                impact: "Ghost of Tsushima foi aclamado por sua direção de arte deslumbrante, combate satisfatório e homenagem respeitosa à cultura japonesa.",
+                rating: 83,
+                image: "https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de Melhor Direção de Arte no The Game Awards 2020"
+            },
+            {
+                year: 2021,
+                title: "Resident Evil Village",
+                studio: "Capcom",
+                description: "Survival horror com atmosfera gótica e variedade de ambientes assustadores.",
+                impact: "Resident Evil Village combinou elementos clássicos da série com novas mecânicas, recebendo aclamação por sua variedade e atmosfera.",
+                rating: 84,
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Vencedor de Melhor Jogo de PS5 no Golden Joystick Awards"
+            },
+            {
+                year: 2022,
+                title: "Elden Ring",
+                studio: "FromSoftware",
+                description: "Mundo aberto expansivo com a assinatura desafiadora de FromSoftware.",
+                impact: "Elden Ring combinou a jogabilidade desafiadora característica da FromSoftware com um mundo aberto vasto e explorável, recebendo aclamação universal.",
+                rating: 96,
+                image: "https://images.unsplash.com/photo-1635863138275-d9b33299680a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Jogo do Ano no The Game Awards 2022"
+            },
+            {
+                year: 2023,
+                title: "Baldur's Gate 3",
+                studio: "Larian Studios",
+                description: "RPG profundo e inovador baseado em Dungeons & Dragons.",
+                impact: "Baldur's Gate 3 redefiniu as expectativas para RPGs com sua liberdade de escolha, narrativa ramificada e atenção aos detalhes.",
+                rating: 96,
+                image: "https://images.unsplash.com/photo-1577741314755-048c852f5ba1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Jogo do Ano no The Game Awards 2023"
+            },
+            {
+                year: 2024,
+                title: "Final Fantasy VII Rebirth",
+                studio: "Square Enix",
+                description: "Continuação da reimaginação do clássico RPG com mundo expansivo e narrativa emocionante.",
+                impact: "Rebirth expandiu o mundo de Final Fantasy VII com áreas exploráveis vastas e aprofundou os personagens e suas relações.",
+                rating: 92,
+                image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Altamente aclamado pela crítica e fãs"
+            },
+            {
+                year: 2025,
+                title: "Starfield: Odyssey",
+                studio: "Bethesda Game Studios",
+                description: "Exploração espacial épica com liberdade sem precedentes em um universo vasto.",
+                impact: "Esperado para revolucionar os jogos de exploração espacial com seu escopo ambicioso e tecnologia de ponta.",
+                rating: "TBA",
+                image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                awards: "Pré-vendas recordes indicam sucesso iminente"
+            }
+        ];
+
+        const highlightsData = [
+            {
+                title: "The Witcher 3: Wild Hunt",
+                description: "Considerado por muitos o melhor RPG já feito, com mais de 250 prêmios de Jogo do Ano.",
+                image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                title: "Grand Theft Auto V",
+                description: "Um dos jogos mais vendidos de todos os tempos, com mundo aberto detalhado e modo online massivo.",
+                image: "https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                title: "Elden Ring",
+                description: "Revolucionou os jogos de mundo aberto com sua abordagem não linear e exploração recompensadora.",
+                image: "https://images.unsplash.com/photo-1635863138275-d9b33299680a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                title: "Red Dead Redemption 2",
+                description: "Mestre na narrativa e atenção aos detalhes, com um mundo vivo e reativo.",
+                image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                title: "Baldur's Gate 3",
+                description: "Elevou os padrões para RPGs com liberdade de escolha sem precedentes e narrativa profunda.",
+                image: "https://images.unsplash.com/photo-1577741314755-048c852f5ba1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const galleryData = [
+            {
+                title: "Cyberpunk 2077",
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Um RPG de mundo aberto ambientado em Night City, uma metrópole obcecada por poder, glamour e modificações corporais."
+            },
+            {
+                title: "Horizon Forbidden West",
+                image: "https://images.unsplash.com/photo-1664575198263-269a022d6f14?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Junte-se a Aloy enquanto ela explora o Oeste Proibido, uma fronteira majestosa mas perigosa que esconde novas ameaças."
+            },
+            {
+                title: "Hogwarts Legacy",
+                image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Experimente Hogwarts no século XIX. Seu personagem é um estudante que detém a chave para um segredo antigo que ameaça o mundo bruxo."
+            },
+            {
+                title: "Spider-Man 2",
+                image: "https://images.unsplash.com/photo-1636487658552-cc5dde578d4d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Peter Parker e Miles Morales retornam para uma nova aventura emocionante na Marvel's New York."
+            },
+            {
+                title: "Final Fantasy XVI",
+                image: "https://images.unsplash.com/photo-1598550476439-6847785e798e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Um épico de fantasia sombria que segue a jornada de Clive Rosfield em sua busca por vingança."
+            },
+            {
+                title: "Starfield",
+                image: "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                description: "Da Bethesda Game Studios, os criadores de Skyrim e Fallout 4, chega Starfield - o primeiro novo universo em 25 anos."
+            }
+        ];
+
+        const factsData = [
+            {
+                icon: "🏆",
+                title: "Recorde de Prêmios",
+                description: "The Witcher 3: Wild Hunt detém o recorde de mais prêmios de Jogo do Ano, com mais de 250."
+            },
+            {
+                icon: "💰",
+                title: "Maior Lançamento",
+                description: "Grand Theft Auto V arrecadou US$ 1 bilhão em apenas 3 dias, tornando-se o produto de entretenimento que mais rápido vendeu na história."
+            },
+            {
+                icon: "🌍",
+                title: "Mundo Vasto",
+                description: "O mapa de The Elder Scrolls II: Daggerfall era de 161.600 km², maior que alguns países reais."
+            },
+            {
+                icon: "⏱️",
+                title: "Desenvolvimento Longo",
+                description: "Desenvolvimento de Beyond Good & Evil 2 começou em 2007 e ainda não foi lançado."
+            },
+            {
+                icon: "🎮",
+                title: "Jogadores Ativos",
+                description: "Minecraft tem mais de 140 milhões de jogadores ativos mensais, tornando-se um dos jogos mais populares da história."
+            },
+            {
+                icon: "📈",
+                title: "Indústria em Crescimento",
+                description: "A indústria de games é maior que as indústrias de cinema e música combinadas."
+            }
+        ];
+
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize particles
+            particlesJS('particles-js', {
+                particles: {
+                    number: { value: 80, density: { enable: true, value_area: 800 } },
+                    color: { value: ["#6B00FF", "#00E6FF", "#0099FF"] },
+                    shape: { type: "circle" },
+                    opacity: { value: 0.5, random: true },
+                    size: { value: 3, random: true },
+                    line_linked: {
+                        enable: true,
+                        distance: 150,
+                        color: "#6B00FF",
+                        opacity: 0.4,
+                        width: 1
+                    },
+                    move: {
+                        enable: true,
+                        speed: 2,
+                        direction: "none",
+                        random: true,
+                        straight: false,
+                        out_mode: "out",
+                        bounce: false
+                    }
+                },
+                interactivity: {
+                    detect_on: "canvas",
+                    events: {
+                        onhover: { enable: true, mode: "repulse" },
+                        onclick: { enable: true, mode: "push" },
+                        resize: true
+                    }
+                }
+            });
+
+            // Generate timeline - Nova Versão
+            const timelineScroll = document.querySelector('.timeline-scroll');
+            gamesData.forEach((game, index) => {
+                const timelineItem = document.createElement('div');
+                timelineItem.className = 'timeline-item';
+                
+                const stars = '★'.repeat(Math.floor(game.rating / 20));
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <img src="${game.image}" alt="${game.title}" class="timeline-img">
+                        <div class="timeline-info">
+                            <div class="timeline-year">${game.year}</div>
+                            <h3 class="timeline-game">${game.title}</h3>
+                            <div class="timeline-studio">${game.studio}</div>
+                            <p class="timeline-desc">${game.description}</p>
+                            <div class="timeline-rating">
+                                <div class="stars">${stars}</div>
+                                <div>${game.rating}/100</div>
+                            </div>
+                            <div class="timeline-details">
+                                <p><strong>Impacto:</strong> ${game.impact}</p>
+                                <p><strong>Prêmios:</strong> ${game.awards}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                timelineScroll.appendChild(timelineItem);
+            });
+
+            // Generate highlights
+            const highlightsGrid = document.querySelector('.highlights-grid');
+            highlightsData.forEach(highlight => {
+                const highlightCard = document.createElement('div');
+                highlightCard.className = 'highlight-card';
+                highlightCard.innerHTML = `
+                    <div class="highlight-img" style="background-image: url('${highlight.image}')"></div>
+                    <div class="highlight-content">
+                        <h3 class="highlight-title">${highlight.title}</h3>
+                        <p class="highlight-desc">${highlight.description}</p>
+                        <button class="btn view-more-btn" data-game="${highlight.title}">Ver Mais</button>
+                    </div>
+                `;
+                highlightsGrid.appendChild(highlightCard);
+            });
+
+            // Generate gallery
+            const galleryGrid = document.querySelector('.gallery-grid');
+            galleryData.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">${item.title}</h3>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', () => {
+                    openModal(item.title, item.image, item.description);
+                });
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+
+            // Generate facts
+            const factsCarousel = document.querySelector('.facts-carousel');
+            factsData.forEach(fact => {
+                const factCard = document.createElement('div');
+                factCard.className = 'fact-card';
+                factCard.innerHTML = `
+                    <div class="fact-icon">${fact.icon}</div>
+                    <h3 class="fact-title">${fact.title}</h3>
+                    <p class="fact-desc">${fact.description}</p>
+                `;
+                factsCarousel.appendChild(factCard);
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Back to top button
+            const backToTopBtn = document.querySelector('.back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Modal functionality
+            const modal = document.getElementById('gameModal');
+            const closeModalBtn = document.querySelector('.close-modal');
+            const viewMoreBtns = document.querySelectorAll('.view-more-btn');
+
+            function openModal(title, image, description) {
+                document.getElementById('modalGameTitle').textContent = title;
+                document.getElementById('modalGameImage').src = image;
+                document.getElementById('modalGameImage').alt = title;
+                document.getElementById('modalGameDesc').textContent = description;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            closeModalBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            viewMoreBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const gameTitle = btn.getAttribute('data-game');
+                    const game = [...gamesData, ...highlightsData].find(g => g.title === gameTitle);
+                    if (game) {
+                        openModal(game.title, game.image, game.description || game.impact);
+                    }
+                });
+            });
+
+            // Scroll animations
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            timelineItems.forEach(item => {
+                observer.observe(item);
+            });
+        });
+    </script>
+</body>
+</html>
